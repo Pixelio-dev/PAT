@@ -17,15 +17,18 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="P.A.T running two Claude Code sessions in one project while its robot points to another project that needs an answer">
+  <img src="docs/screenshot.png" alt="P.A.T with a Claude Code and a Codex session in one project, the time and tokens of the open session on the right, and the robot pointing to another project that needs an answer">
 </p>
 
 ## What it does
 
 - **Projects on the left**, each as a pixel letter. A coloured corner shows when one needs you, is working or has finished.
-- **Live sessions.** Each Claude Code session lists its subagents, background shells and monitors, with a timer for each.
+- **Who started what.** Each Claude Code subagent shows its task, what it's doing now, and the shells and subagents it started connected below it. When one needs your permission, the question is on its row.
+- **A page for each project.** Its overview shows how many tokens Claude and Codex used and how long they worked over the last two weeks, and lists every session. Past ones resume with a click.
+- **Where a session's time went.** The right sidebar splits it into working, waiting for you and idle, and its tokens into read, written and used by subagents.
+- **Context at a glance.** Each Claude Code and Codex session shows how full its context is, out of the point where the agent sums up the conversation.
 - **"Needs you".** When an agent in another project waits for an answer, the Pixelio robot points to it. While you're in another app, it drops down from the menu bar to tell you, and a click takes you there. Prefer standard Mac notifications? Turn off **Robot Alerts** in the menu bar menu.
-- **In the menu bar too.** The icon's cursor turns amber, with a count, when something needs you. Its menu takes you to any session.
+- **In the menu bar too.** The robot's face turns amber, with a count, when something needs you, and blue when a session has finished. Its menu takes you to any session.
 - **The real tools.** It runs the `claude` and `codex` you already have, in a real terminal, with your own login and settings.
 - **Easy on the eyes.** Soft Night by default, or Warm Night from the View menu.
 
@@ -38,9 +41,9 @@ Codex sessions show only working or finished for now.
 ## Install
 
 1. [Download P.A.T](https://github.com/Pixelio-dev/PAT/releases/latest/download/PAT.dmg), open it and drag `pat` to Applications.
-2. Install [Claude Code](https://code.claude.com/docs) or [Codex](https://github.com/openai/codex) if you haven't yet. P.A.T runs the one you have.
+2. The welcome page shows whether you have [Claude Code](https://code.claude.com/docs) and [Codex](https://github.com/openai/codex), and installs either one for you with its official installer. Later, find it under **Window → Welcome to P.A.T**.
 
-Updates download in the background and install when you quit, so they never interrupt a session. To update sooner, choose **P.A.T → Check for Updates…**.
+Updates download in the background and install when you quit, so they never interrupt a session. An **UPDATE** button next to the version shows when one is ready, and can restart P.A.T to install it right away. If you turn off **P.A.T → Update Automatically**, P.A.T still shows the button but downloads nothing until you click it.
 
 ## Shortcuts
 
@@ -50,11 +53,26 @@ Updates download in the background and install when you quit, so they never inte
 | ⌘1 to ⌘9 | Switch tabs |
 | ⌘W | Close the tab |
 | ⌘O | Open a folder |
+| ⌘0 | Project overview |
 | ⌘B | Show or hide the session list |
+| ⌥⌘B | Show or hide the session's time and tokens |
 
 ## How live status works
 
 P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited, and P.A.T only listens: permission prompts stay in Claude Code. Codex's status comes from the spinner in its terminal title.
+
+Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and for Claude Code also the auto-compact window in your settings files. A size set with `--autocompact` or an environment variable isn't seen.
+
+## How usage is counted
+
+Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with session titles, times and token counts, and never prompts or output.
+
+- **Tokens** are what an agent read for the first time or wrote, with its subagents. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart.
+- **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. Codex doesn't report waiting, so there it's included.
+- **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
+- **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
+
+Sessions started in a subfolder or another worktree belong to that folder, not to the project above it.
 
 ## Credits
 
