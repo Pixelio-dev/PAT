@@ -23,12 +23,15 @@
 ## What it does
 
 - **Projects on the left**, each as a pixel letter. A coloured corner shows when one needs you, is working or has finished.
-- **Who started what.** Each Claude Code subagent shows its task, what it's doing now, and the shells and subagents it started connected below it. When one needs your permission, the question is on its row.
+- **Who started what.** In the right sidebar, each Claude Code subagent shows its task, what it's doing now, and the shells and subagents it started connected below it. When one needs your permission, the question is on its row.
 - **A page for each project.** Its overview shows how many tokens Claude and Codex used and how long they worked over the last two weeks, and lists every session. Past ones resume with a click.
+- **What isn't saved yet.** The Git row at the bottom counts files that aren't committed, or commits to push or pull. Its page lists them for every branch your sessions work on, also in worktrees, and can put "commit this" in an agent's prompt for you to send.
+- **Which model, and how hard it thinks.** The right sidebar shows the session's model and effort level, as of its last reply.
 - **Where a session's time went.** The right sidebar splits it into working, waiting for you and idle, and its tokens into read, written and used by subagents.
 - **Context at a glance.** Each Claude Code and Codex session shows how full its context is, out of the point where the agent sums up the conversation.
 - **"Needs you".** When an agent in another project waits for an answer, the Pixelio robot points to it. While you're in another app, it drops down from the menu bar to tell you, and a click takes you there. Prefer standard Mac notifications? Turn off **Robot Alerts** in the menu bar menu.
-- **In the menu bar too.** The robot's face turns amber, with a count, when something needs you, and blue when a session has finished. Its menu takes you to any session.
+- **Alert sounds.** Two rising notes mean Claude needs your input. Three falling notes mean Claude or Codex finished a turn. They also play while you're in P.A.T. Turn off **Alert Sounds** in the menu bar menu to mute them.
+- **In the menu bar too.** The robot turns amber and shows a count when an agent needs you. Otherwise, it stays green while any agent is working, then turns blue if you have unread results. When all agents are idle and you're caught up, it returns to monochrome. Its menu takes you to any session.
 - **The real tools.** It runs the `claude` and `codex` you already have, in a real terminal, with your own login and settings.
 - **Easy on the eyes.** Soft Night by default, or Warm Night from the View menu.
 
@@ -41,11 +44,15 @@ Codex sessions show only working or finished for now.
 ## Install
 
 1. [Download P.A.T](https://github.com/Pixelio-dev/PAT/releases/latest/download/PAT.dmg), open it and drag `pat` to Applications.
-2. The welcome page shows whether you have [Claude Code](https://code.claude.com/docs) and [Codex](https://github.com/openai/codex), and installs either one for you with its official installer. Later, find it under **Window → Welcome to P.A.T**.
+2. The welcome page shows whether you have [Claude Code](https://code.claude.com/docs) and [Codex](https://github.com/openai/codex), and installs either one for you with its official installer. Click the **P.A.T logo** or choose **Window → Welcome to P.A.T** to return there. Your sessions keep running.
 
 Updates download in the background and install when you quit, so they never interrupt a session. An **UPDATE** button next to the version shows when one is ready, and can restart P.A.T to install it right away. If you turn off **P.A.T → Update Automatically**, P.A.T still shows the button but downloads nothing until you click it.
 
 ## Shortcuts
+
+Double-click empty space in the tab bar or left sidebar to open a new tab in the current project. The default is **Terminal** (your regular shell). To change it, click the P.A.T logo and select **Claude** or **Codex** under **Default terminal**. P.A.T remembers your choice.
+
+With **Claude** or **Codex** as the default, the Git page can put a commit, pull or push request in that agent's prompt on the same branch. You decide when to send it. Choosing **Terminal** hides these request buttons.
 
 | Keys | Action |
 |---|---|
@@ -54,6 +61,7 @@ Updates download in the background and install when you quit, so they never inte
 | ⌘W | Close the tab |
 | ⌘O | Open a folder |
 | ⌘0 | Project overview |
+| ⇧⌘G | Git: what isn't committed or pushed |
 | ⌘B | Show or hide the session list |
 | ⌥⌘B | Show or hide the session's time and tokens |
 
@@ -62,6 +70,10 @@ Updates download in the background and install when you quit, so they never inte
 P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited, and P.A.T only listens: permission prompts stay in Claude Code. Codex's status comes from the spinner in its terminal title.
 
 Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and for Claude Code also the auto-compact window in your settings files. A size set with `--autocompact` or an environment variable isn't seen.
+
+## How Git is read
+
+P.A.T runs `git` to look, never to change your files, branches or commits. It knows about the remote what git learned last; only **Check now** runs `git fetch`. Folders inside a repository that aren't its top folder show no Git row. Without Apple's command line tools you see only the branch.
 
 ## How usage is counted
 
@@ -72,7 +84,7 @@ Tokens and working time come from the same logs, so sessions from before you had
 - **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
 - **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
 
-Sessions started in a subfolder or another worktree belong to that folder, not to the project above it.
+Sessions in a git worktree of the project count as the project's, unless you opened the worktree as a project of its own. Sessions started in a subfolder belong to that folder, not to the project above it.
 
 ## Credits
 
