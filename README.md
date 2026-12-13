@@ -17,16 +17,18 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="P.A.T with two Claude Code sessions and a Codex session in one project, how much of both plans is used, the tasks, time and tokens of the open session on the right, and the robot pointing to another project that needs an answer">
+  <img src="docs/screenshot.png" alt="P.A.T with two Claude Code sessions and a Codex session in one project, Keep Awake on, how much of both plans is used, open Git work, the tasks, time and tokens of the open session on the right, and the robot pointing to another project that needs an answer">
 </p>
 
 ## What it does
 
 - **Projects on the left**, each as a pixel letter. A coloured corner shows when one needs you, is working or has finished.
 - **Your order, your names.** Drag a session in the left sidebar or its tab, and both move. Double-click either one to rename the session, or right-click it. P.A.T remembers the name when you resume the session, and changes nothing in Claude or Codex.
+- **More room when you need it.** The button at the top of the left sidebar, or ⌘B, turns your sessions into their agents' icons with their status. Point at any icon for the rest: name, context, plan limits, Git, Keep Awake.
 - **Who started what.** In the right sidebar, each Claude Code subagent shows its task, what it's doing now, and the shells and subagents it started connected below it. When one needs your permission, the question is on its row. A workflow shows its phases, how many agents of each are done, and what the running ones do.
 - **A page for each project.** Its overview shows how many tokens Claude and Codex used and how long they worked over the last two weeks, and lists every session. Past ones resume with a click.
-- **What isn't saved yet.** The Git row at the bottom counts files that aren't committed, or commits to push or pull. Its page lists them for every branch your sessions work on, also in worktrees, and can put "commit this" in an agent's prompt for you to send.
+- **Keep Awake.** Choose which projects keep your Mac awake while Claude or Codex works. Set a timer for a long build. The screen can still turn off and lock.
+- **What isn't saved yet.** The Git row shows uncommitted files in amber, commits to push in blue (↑) and commits to pull in lavender (↓). A coral ! marks conflicts, which are included in the file count. Its page lists them for every branch your sessions work on, also in worktrees, and can put "commit this" in an agent's prompt for you to send.
 - **What takes the space.** The project's size on disk is next to its name. Click it to see the largest folders, with caches and builds such as `node_modules` listed apart. P.A.T only shows them and deletes nothing.
 - **Which model, and how hard it thinks.** The right sidebar shows the session's model and effort level, as of its last reply.
 - **Where a session's time went.** The right sidebar splits it into working, waiting for you and idle, and its tokens into read, written and used by subagents.
@@ -65,7 +67,7 @@ With **Claude** or **Codex** as the default, the Git page can put a commit, pull
 | ⌘O | Open a folder |
 | ⌘0 | Project overview |
 | ⇧⌘G | Git: what isn't committed or pushed |
-| ⌘B | Show or hide the session list |
+| ⌘B | Show the sessions as icons, or with their names |
 | ⌥⌘B | Show or hide the session's time and tokens |
 
 ## How live status works
@@ -75,6 +77,17 @@ P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks
 Plan limits come from the agents too; P.A.T never reads your login or asks a server. Codex writes them in its logs. Claude Code tells them only to its [status line](https://code.claude.com/docs/en/statusline), after the first reply and only with a subscription, so P.A.T sets one that passes them on. If you have your own status line, it runs as before; a change to it shows in new tabs.
 
 Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and to know where each agent compacts, also its settings files and environment variables. A size set with `--autocompact` isn't seen.
+
+## Keep Awake
+
+Select a project and click **Keep Awake** under Overview, or choose **View → Keep Awake**. It's off by default. Turn it on for each folder where you want it. P.A.T remembers your choices on this Mac until you remove the project.
+
+- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply. Waiting for your input alone, passive monitors and open shells don't count. Codex follows its title spinner, so it may count startup and can't always distinguish a wait.
+- **After agents finish**, Auto gives you five minutes for another prompt. Pick Off, 1, 2, 5, 10 or 15 minutes. **End wait** skips the rest. A new turn cancels the countdown.
+- **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
+- **Keep display on** applies only while that project keeps your Mac awake. Closing the lid still follows macOS settings.
+
+The banner and the robot menu show which projects are keeping the Mac awake, including projects in the background. Disabling one leaves the others alone. When the last request ends or you quit, P.A.T releases its sleep assertion. Other apps can still keep your Mac awake.
 
 ## How Git is read
 
