@@ -30,6 +30,7 @@
 - **Which model, and how hard it thinks.** The right sidebar shows the session's model and effort level, as of its last reply.
 - **Where a session's time went.** The right sidebar splits it into working, waiting for you and idle, and its tokens into read, written and used by subagents.
 - **Context at a glance.** Each Claude Code and Codex session shows how full its context is, out of the point where the agent sums up the conversation by itself, also as a line under its tab. Coral means it's a good time to compact, red that it will soon happen by itself. Point at the numbers in the sidebar for the details.
+- **How much of your plan is left.** The Limits row shows what Claude and Codex have used of your plan. Click it for each limit, such as five hours or a week, and when it resets. Coral means 80% is used, red 95%.
 - **"Needs you".** When an agent in another project waits for an answer, the Pixelio robot points to it. If several wait, it shows how many, and each click takes you to the next. While you're in another app, it drops down from the menu bar to tell you, and a click takes you there. Prefer standard Mac notifications? Turn off **Robot Alerts** in the menu bar menu.
 - **Alert sounds.** Two rising notes mean Claude needs your input. Three falling notes mean Claude or Codex finished a turn. They also play while you're in P.A.T. Turn off **Alert Sounds** in the menu bar menu to mute them.
 - **In the menu bar too.** The robot turns amber and shows a count when an agent needs you. Otherwise, it stays green while any agent is working, then turns blue if you have unread results. When all agents are idle and you're caught up, it returns to monochrome. Its menu takes you to any session.
@@ -69,6 +70,8 @@ With **Claude** or **Codex** as the default, the Git page can put a commit, pull
 ## How live status works
 
 P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited, and P.A.T only listens: permission prompts stay in Claude Code. Codex's status comes from the spinner in its terminal title.
+
+Plan limits come from the agents too; P.A.T never reads your login or asks a server. Codex writes them in its logs. Claude Code tells them only to its [status line](https://code.claude.com/docs/en/statusline), after the first reply and only with a subscription, so P.A.T sets one that passes them on. If you have your own status line, it runs as before; a change to it shows in new tabs.
 
 Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and to know where each agent compacts, also its settings files and environment variables. A size set with `--autocompact` isn't seen.
 
