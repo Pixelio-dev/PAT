@@ -1,0 +1,89 @@
+# How P.A.T works
+
+## What the signs mean
+
+| Where | Sign | Meaning |
+|---|---|---|
+| Project's corner, robot in the menu bar | Amber | An agent needs you |
+| | Green | An agent is working, its subagents and workflows included |
+| | Blue | Finished, and you haven't looked yet |
+| Context | Coral | A good time to compact |
+| | Red | The agent will soon compact by itself |
+| Plan limits | Coral, red | 80% or 95% is used |
+| Git row | Amber | Files that aren't committed |
+| | Blue ↑, lavender ↓ | Commits to push, commits to pull |
+| | Coral ! | Conflicts |
+| Menu bar | Cup | A project keeps your Mac awake |
+
+Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
+
+## Live status
+
+P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited, and P.A.T only listens: permission prompts stay in Claude Code. Codex's status comes from the spinner in its terminal title.
+
+Plan limits come from the agents too; P.A.T never reads your login or asks a server. Codex writes them in its logs. Claude Code tells them only to its [status line](https://code.claude.com/docs/en/statusline), after the first reply and only with a subscription, so P.A.T sets one that passes them on. If you have your own status line, it runs as before; a change to it shows in new tabs.
+
+Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and to know where each agent compacts, also its settings files and environment variables. A size set with `--autocompact` isn't seen.
+
+When the context turns coral is up to you, in Settings. Standard is 60% of the point where the agent compacts, or 400K tokens on Claude if that comes first. Earlier is 40% or 250K, Later 80% or 600K. Red always starts at 90%.
+
+## Sessions that come back
+
+Each one starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back.
+
+P.A.T remembers the names you give sessions, and changes nothing in Claude or Codex.
+
+## Keep Awake
+
+Select a project and click **Keep Awake** under Overview, or choose **View → Keep Awake**. It's on for every project, in Auto. Turn it off for each folder where you don't want it. P.A.T remembers your choices on this Mac until you remove the project.
+
+- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply. Waiting for your input alone, passive monitors and open shells don't count. Codex follows its title spinner, so it may count startup and can't always distinguish a wait.
+- **After agents finish**, Auto gives you five minutes for another prompt. Pick Off, 1, 2, 5, 10 or 15 minutes. **End wait** skips the rest. A new turn cancels the countdown.
+- **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
+- **Keep display on** applies only while that project keeps your Mac awake.
+- **Stay awake with the lid closed** is on too, without an admin password. Close the lid while an agent works, and your Mac sleeps once the last project is done. Until then it uses battery and can get warm, so turn this off if you put your Mac in a bag. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
+
+The banner and the robot menu show which projects are keeping the Mac awake, including projects in the background. Disabling one leaves the others alone. When the last request ends or you quit, P.A.T releases its sleep assertion. Other apps can still keep your Mac awake.
+
+## Git and disk space
+
+P.A.T runs `git` to look, never to change your files, branches or commits. It knows about the remote what git learned last; only **Check now** runs `git fetch`. Folders inside a repository that aren't its top folder show no Git row. Without Apple's command line tools you see only the branch.
+
+With Claude or Codex as your default terminal, the Git page can put "commit this" in that agent's prompt. You decide when to send it.
+
+P.A.T only shows which folders take the space, and deletes nothing.
+
+## How usage is counted
+
+Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with the titles of sessions, the names of their agents and workflows, times and counts, and never prompts or output. The names you give sessions are in P.A.T's settings.
+
+- **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
+- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 13 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
+- **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
+- **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
+- **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
+
+Sessions in a git worktree of the project count as the project's, unless you opened the worktree as a project of its own. Sessions started in a subfolder belong to that folder, not to the project above it.
+
+## Shortcuts
+
+| Keys | Action |
+|---|---|
+| ⌘T / ⇧⌘T / ⌥⌘T | New Claude / Codex / terminal |
+| ⌘1 to ⌘9 | Switch tabs |
+| ⌘W | Close the tab, or the page you clicked in last |
+| ⌘O | Open a folder |
+| ⌘, | Settings |
+| ⌘+ / ⌘− | Bigger or smaller terminal text |
+| ⌘0 | Project overview |
+| ⇧⌘G | Git: what isn't committed or pushed |
+| ⌘B | Show the sessions as icons, or with their names |
+| ⌥⌘B | Show or hide the session's time and tokens |
+
+Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. Files open with ⌘-click.
+
+The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
+
+## Credits
+
+Terminal by [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT), updates by [Sparkle](https://sparkle-project.org) (MIT). [Figtree](https://github.com/erikdkennedy/figtree) font (OFL). Agent icons from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). Claude is a trademark of Anthropic and OpenAI of OpenAI; their logos only show which agent a session runs. The Pixelio name, logo letters, icons and robot belong to Pixelio.
