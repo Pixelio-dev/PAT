@@ -17,12 +17,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="P.A.T with a Claude Code and a Codex session in one project, the time and tokens of the open session on the right, and the robot pointing to another project that needs an answer">
+  <img src="docs/screenshot.png" alt="P.A.T with two Claude Code sessions and a Codex session in one project, how much of both plans is used, the tasks, time and tokens of the open session on the right, and the robot pointing to another project that needs an answer">
 </p>
 
 ## What it does
 
 - **Projects on the left**, each as a pixel letter. A coloured corner shows when one needs you, is working or has finished.
+- **Your order, your names.** Drag a session in the left sidebar or its tab, and both move. Double-click either one to rename the session, or right-click it. P.A.T remembers the name when you resume the session, and changes nothing in Claude or Codex.
 - **Who started what.** In the right sidebar, each Claude Code subagent shows its task, what it's doing now, and the shells and subagents it started connected below it. When one needs your permission, the question is on its row. A workflow shows its phases, how many agents of each are done, and what the running ones do.
 - **A page for each project.** Its overview shows how many tokens Claude and Codex used and how long they worked over the last two weeks, and lists every session. Past ones resume with a click.
 - **What isn't saved yet.** The Git row at the bottom counts files that aren't committed, or commits to push or pull. Its page lists them for every branch your sessions work on, also in worktrees, and can put "commit this" in an agent's prompt for you to send.
@@ -81,7 +82,7 @@ P.A.T runs `git` to look, never to change your files, branches or commits. It kn
 
 ## How usage is counted
 
-Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with session titles, times and token counts, and never prompts or output.
+Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with session titles, times and token counts, and never prompts or output. The names you give sessions are in P.A.T's settings.
 
 - **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
 - **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
