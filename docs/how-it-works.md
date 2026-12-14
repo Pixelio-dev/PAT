@@ -36,6 +36,8 @@ When the context turns coral is up to you, in Settings. Standard is 60% of the p
 
 Each one starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back. If a project's folder is gone, its sessions say so and don't start.
 
+A session you sent to Claude Code's background keeps running when P.A.T quits. P.A.T then opens it with `claude attach`, as `claude --resume` refuses it. It goes on when you close its tab. Its status comes from Claude Code's own file, so **Deny** and **Allow once** aren't there and you answer in the terminal.
+
 P.A.T remembers the names you give sessions, and changes nothing in Claude or Codex.
 
 ## Keep Awake
