@@ -15,7 +15,7 @@
 | | Coral ! | Conflicts |
 | Menu bar | Cup | A project keeps your Mac awake |
 | | Coral cup | Also with the lid closed, although it runs on battery |
-| Dock icon | Red badge | Number of sessions waiting for input or with unread results |
+| Dock icon | Red badge | Number of sessions waiting for input or with unread results. macOS asks once whether P.A.T may show it |
 
 Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
 
