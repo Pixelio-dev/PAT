@@ -14,12 +14,17 @@
 | | Blue ↑, lavender ↓ | Commits to push, commits to pull |
 | | Coral ! | Conflicts |
 | Menu bar | Cup | A project keeps your Mac awake |
+| Dock icon | Red badge | Number of sessions waiting for input or with unread results |
 
 Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
 
 ## Live status
 
-P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited, and P.A.T only listens: permission prompts stay in Claude Code. Codex's status comes from the spinner in its terminal title.
+P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited. Codex's status comes from the spinner in its terminal title.
+
+When Claude asks to run a command, read a file or open a web page, the robot's card and its alert have **Deny** and **Allow once**. Claude asks in the terminal at the same time, and the first answer counts. P.A.T never answers by itself. It only offers the buttons when you can read all of the request there: for a long command, an edit, or a tool from a connector, you answer in the terminal. So you do for subagents, whose questions Claude Code shows only once P.A.T has passed them on, and to allow something for good.
+
+Not everything sends an event: stopping a compaction with Esc doesn't, and with `disableAllHooks` in your settings nothing does. So P.A.T also reads the small file that Claude Code keeps for each running session (`~/.claude/sessions`), the same as `claude agents --json` prints. It says only whether Claude works, waits for you or is idle, so without hooks you don't see what it asks or which agents run. If there's neither an event nor a file, the session says **Status unknown** with a hollow square. You get no alerts from it then, and P.A.T keeps your Mac awake to be safe.
 
 Plan limits come from the agents too; P.A.T never reads your login or asks a server. Codex writes them in its logs. Claude Code tells them only to its [status line](https://code.claude.com/docs/en/statusline), after the first reply and only with a subscription, so P.A.T sets one that passes them on. If you have your own status line, it runs as before; a change to it shows in new tabs.
 
@@ -29,7 +34,7 @@ When the context turns coral is up to you, in Settings. Standard is 60% of the p
 
 ## Sessions that come back
 
-Each one starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back.
+Each one starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back. If a project's folder is gone, its sessions say so and don't start.
 
 P.A.T remembers the names you give sessions, and changes nothing in Claude or Codex.
 
@@ -37,11 +42,11 @@ P.A.T remembers the names you give sessions, and changes nothing in Claude or Co
 
 Select a project and click **Keep Awake** under Overview, or choose **View → Keep Awake**. It's on for every project, in Auto. Turn it off for each folder where you don't want it. P.A.T remembers your choices on this Mac until you remove the project.
 
-- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply. Waiting for your input alone, passive monitors and open shells don't count. Codex follows its title spinner, so it may count startup and can't always distinguish a wait.
+- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply. A running command counts too, in a terminal or in a shell that Claude left running. Turn off **Running commands count too** where a server runs all day. Waiting for your input alone, an empty prompt and passive monitors don't count, nor does a command you sent to the background with `&`. Codex follows its title spinner, so it may count startup and can't always distinguish a wait.
 - **After agents finish**, Auto gives you five minutes for another prompt. Pick Off, 1, 2, 5, 10 or 15 minutes. **End wait** skips the rest. A new turn cancels the countdown.
 - **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
 - **Keep display on** applies only while that project keeps your Mac awake.
-- **Stay awake with the lid closed** is on too, without an admin password. Close the lid while an agent works, and your Mac sleeps once the last project is done. Until then it uses battery and can get warm, so turn this off if you put your Mac in a bag. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
+- **Stay awake with the lid closed** is on too, without an admin password. Close the lid while an agent works, and your Mac sleeps once the last project is done. A command alone doesn't count then; for a long build, choose Always or Timer. Until then it uses battery and can get warm, so turn this off if you put your Mac in a bag. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
 
 The banner and the robot menu show which projects are keeping the Mac awake, including projects in the background. Disabling one leaves the others alone. When the last request ends or you quit, P.A.T releases its sleep assertion. Other apps can still keep your Mac awake.
 
@@ -80,7 +85,7 @@ Sessions in a git worktree of the project count as the project's, unless you ope
 | ⌘B | Show the sessions as icons, or with their names |
 | ⌥⌘B | Show or hide the session's time and tokens |
 
-Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. Files open with ⌘-click.
+Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click.
 
 The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
 
