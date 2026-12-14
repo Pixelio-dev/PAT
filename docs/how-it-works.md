@@ -56,7 +56,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version every four hours, downloads it in the background and installs it when you quit. A red **UPDATE** button shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
+P.A.T looks for a new version every six hours, downloads it in the background and installs it when you quit. A red **UPDATE** button shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
 
 ## Git and disk space
 
