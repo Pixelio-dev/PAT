@@ -93,7 +93,7 @@ Sessions in a git worktree of the project count as the project's, unless you ope
 | ⌘B | Show the sessions as icons, or with their names |
 | ⌥⌘B | Show or hide the session's time and tokens |
 
-Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click.
+Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. The bar above the page shows its address: click it to type another one. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click, also when the path goes over more than one line.
 
 The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
 
