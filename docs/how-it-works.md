@@ -14,6 +14,7 @@
 | | Blue ↑, lavender ↓ | Commits to push, commits to pull |
 | | Coral ! | Conflicts |
 | Menu bar | Cup | A project keeps your Mac awake |
+| | Coral cup | Also with the lid closed, although it runs on battery |
 | Dock icon | Red badge | Number of sessions waiting for input or with unread results |
 
 Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
@@ -48,9 +49,14 @@ Select a project and click **Keep Awake** under Overview, or choose **View → K
 - **After agents finish**, Auto gives you five minutes for another prompt. Pick Off, 1, 2, 5, 10 or 15 minutes. **End wait** skips the rest. A new turn cancels the countdown.
 - **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
 - **Keep display on** applies only while that project keeps your Mac awake.
-- **Stay awake with the lid closed** is on too, without an admin password. Close the lid while an agent works, and your Mac sleeps once the last project is done. A command alone doesn't count then; for a long build, choose Always or Timer. Until then it uses battery and can get warm, so turn this off if you put your Mac in a bag. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
+- **Stay awake with the lid closed** is on too, but only while your Mac is plugged in. Close the lid while an agent works, and your Mac sleeps once the last project is done, or when you unplug it. A command alone doesn't count then; for a long build, choose Always or Timer. It needs no admin password.
+- **Also on battery** is off, so closing the lid on battery puts your Mac to sleep. Turn it on for a project whose agents should go on. Your Mac then uses its battery and can get warm in a bag. While that can happen, the cup in the menu bar is coral, and **Let It Sleep with the Lid Closed** in the robot menu turns it off. When you open the lid again, the robot tells you how long your Mac stayed awake and how much battery it used, unless it was less than a minute. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
 
 The banner and the robot menu show which projects are keeping the Mac awake, including projects in the background. Disabling one leaves the others alone. When the last request ends or you quit, P.A.T releases its sleep assertion. Other apps can still keep your Mac awake.
+
+## Updates
+
+P.A.T looks for a new version every four hours, downloads it in the background and installs it when you quit. A red **UPDATE** button shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
 
 ## Git and disk space
 
