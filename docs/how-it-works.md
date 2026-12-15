@@ -1,5 +1,11 @@
 # How P.A.T works
 
+## Themes
+
+Choose **View → Pixelio** or open **Settings → Theme**. Pixelio uses navy panels and a midnight terminal. Amber marks the active project, and cobalt marks selected terminal text. Soft Night remains the default. Warm Night, Deep Night and Day are also available.
+
+The robot appears in all five themes. **Settings → Robot alerts** switches between the floating robot card and standard Mac notifications.
+
 ## What the signs mean
 
 | Where | Sign | Meaning |
@@ -7,6 +13,8 @@
 | Project's corner, robot in the menu bar | Amber | An agent needs you |
 | | Green | An agent is working, its subagents and workflows included |
 | | Blue | Finished, and you haven't looked yet |
+| Session | Green dash | A background task is running |
+| | Grey dash | The session has ended |
 | Context | Coral | A good time to compact |
 | | Red | The agent will soon compact by itself |
 | Plan limits | Coral, red | 80% or 95% is used |
@@ -17,13 +25,15 @@
 | | Coral cup | Also with the lid closed, although it runs on battery |
 | Dock icon | Red badge | Number of sessions waiting for input or with unread results. macOS asks once whether P.A.T may show it |
 
+In Day, small amber marks are darker to stand out against the light sidebar. The coffee cup opens Keep Awake. The branch icon opens Git. In the compact sidebar, a bell takes you to the next session waiting for you.
+
 Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
 
 ## Live status
 
 P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited. Codex's status comes from the spinner in its terminal title.
 
-When Claude asks to run a command, read a file or open a web page, the robot's card and its alert have **Deny** and **Allow once**. Claude asks in the terminal at the same time, and the first answer counts. P.A.T never answers by itself. It only offers the buttons when you can read all of the request there: for a long command, an edit, or a tool from a connector, you answer in the terminal. So you do for subagents, whose questions Claude Code shows only once P.A.T has passed them on, and to allow something for good.
+When Claude asks to run a command, read a file or open a web page, the sidebar card and the floating alert have **Deny** and **Allow once**. Claude asks in the terminal at the same time, and the first answer counts. P.A.T never answers by itself. It only offers the buttons when you can read all of the request there: for a long command, an edit, or a tool from a connector, you answer in the terminal. So you do for subagents, whose questions Claude Code shows only once P.A.T has passed them on, and to allow something for good.
 
 Not everything sends an event: stopping a compaction with Esc doesn't, and with `disableAllHooks` in your settings nothing does. So P.A.T also reads the small file that Claude Code keeps for each running session (`~/.claude/sessions`), the same as `claude agents --json` prints. It says only whether Claude works, waits for you or is idle, so without hooks you don't see what it asks or which agents run. If there's neither an event nor a file, the session says **Status unknown** with a hollow square. You get no alerts from it then, and P.A.T keeps your Mac awake to be safe.
 
@@ -56,7 +66,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version every six hours, downloads it in the background and installs it when you quit. A red **UPDATE** button shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
+P.A.T looks for a new version every six hours, downloads it in the background and installs it when you quit. A red **Update** button beside the version shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
 
 ## Git and disk space
 

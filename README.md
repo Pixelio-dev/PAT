@@ -17,10 +17,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="P.A.T with two Claude Code sessions and a Codex session in one project. Claude has fixed a cart total, the shop it runs is open beside the terminal, and the robot points to another project that needs an answer">
+  <img src="docs/screenshot.png" alt="P.A.T showing Claude Code checking a cart total in Storefront. The sidebar shows a finished Codex session and a request for permission from Atlas.">
 </p>
 
-- **Never miss a question.** When an agent needs you, a robot points to its project, also while you're in another app.
+- **Never miss a question.** An amber card takes you to the session that needs an answer. A bell marks the request in the compact sidebar.
 - **Every project in one window.** See which sessions are working, waiting or finished.
 - **Links and artifacts beside the terminal**, in the session they came from.
 - **Know what you use.** Context, plan limits, time, tokens and cost for every session.
@@ -28,7 +28,7 @@
 - **Your own tools.** It runs the `claude` and `codex` you already have, with your login and settings.
 
 <p align="center">
-  <img src="docs/robot.png" width="452" alt="The robot pointing to a card that says: Needs you, Old map PNG cleanup, Atlas: allow Bash to delete three files?">
+  <img src="docs/robot.png" width="452" alt="P.A.T alert asking for permission to run npm run build in the Atlas project">
 </p>
 
 <p align="center">
