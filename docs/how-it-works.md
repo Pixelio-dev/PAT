@@ -76,12 +76,20 @@ With Claude or Codex as your default terminal, the Git page can put "commit this
 
 P.A.T only shows which folders take the space, and deletes nothing.
 
+## Activity
+
+The **Activity** row at the bottom of the sidebar shows how busy your whole Mac is: the share of all its processor cores in use, then the memory in use, as Activity Monitor counts it. Point at it to see the GPU too. The CPU number turns coral once your Mac has been more than 80% busy for 30 seconds. The memory number turns coral, then red, when macOS reports memory pressure.
+
+Click it, or choose **View → Activity**, for CPU, memory and GPU over the last ten minutes and what each project uses. A project counts everything its tabs started, and what those started in turn. Open a project to see each process, its tab and how long it has run. **Left running** marks a process that an agent started and that still runs after the agent finished, such as a dev server. Apps you opened yourself, Docker containers and the Simulator count under **Other apps and macOS**. CPU is a share of the whole Mac, so the rows add up to the number at the top.
+
+P.A.T only shows these numbers and never stops a process. It reads every process only while the page is open; otherwise just the whole Mac, every two seconds. The GPU of each process comes from figures the graphics driver keeps. If a macOS update removes them, projects show 0% GPU.
+
 ## How usage is counted
 
 Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with the titles of sessions, the names of their agents and workflows, times and counts, and never prompts or output. The names you give sessions are in P.A.T's settings.
 
 - **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
-- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 13 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
+- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 16 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
 - **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
 - **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
 - **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
