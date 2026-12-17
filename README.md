@@ -23,7 +23,7 @@
 - **Never miss a question.** An amber card takes you to the session that needs an answer. A bell marks the request in the compact sidebar.
 - **Every project in one window.** See which sessions are working, waiting or finished.
 - **Links and artifacts beside the terminal**, in the session they came from.
-- **Know what you use.** Context, plan limits, time, tokens and cost for every session, and the CPU and memory each project takes.
+- **Know what you use.** Context, plan limits, time, tokens and cost for every session and all your projects together, and the CPU and memory each project takes.
 - **Leave it running.** Your Mac stays awake while agents work, also with the lid closed when it's plugged in, and your sessions come back after a restart.
 - **Your own tools.** It runs the `claude` and `codex` you already have, with your login and settings.
 

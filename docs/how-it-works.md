@@ -11,7 +11,7 @@ The robot appears in all five themes. **Settings → Robot alerts** switches bet
 | Where | Sign | Meaning |
 |---|---|---|
 | Project's corner, robot in the menu bar | Amber | An agent needs you |
-| | Green | An agent is working, its subagents and workflows included |
+| | Green | An agent is working, its subagents and workflows included, also a subagent that waits for a command it started |
 | | Blue | Finished, and you haven't looked yet |
 | Session | Green dash | A background task is running |
 | | Grey dash | The session has ended |
@@ -66,7 +66,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version every six hours, downloads it in the background and installs it when you quit. A red **Update** button beside the version shows that one is ready. The robot tells you too, once no agent works or needs you, and once more three days later. **Restart now** installs it at once: your sessions come back, but running commands stop. Turn off **Update automatically** in Settings, and P.A.T only tells you about a version, without downloading it.
+P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the version shows that one is out. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop.
 
 ## Git and disk space
 
@@ -89,12 +89,14 @@ P.A.T only shows these numbers and never stops a process. It reads every process
 Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with the titles of sessions, the names of their agents and workflows, times and counts, and never prompts or output. The names you give sessions are in P.A.T's settings.
 
 - **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
-- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 16 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
+- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 17 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
 - **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
 - **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
 - **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
 
-Sessions in a git worktree of the project count as the project's, unless you opened the worktree as a project of its own. Sessions started in a subfolder belong to that folder, not to the project above it.
+Sessions in a git worktree of the project count as the project's, unless you opened the worktree as a project of its own. So do sessions started in a subfolder, such as `codex exec` runs in `art/icons`, unless that subfolder is a project in P.A.T too.
+
+**Home → Overview** adds up every project you ever opened in P.A.T. A project you removed stays there, marked **Not in P.A.T**, and goes on counting sessions you run in it without P.A.T; **Add** opens it again with its history. A deleted folder is marked **Folder gone** and still counts. Right-click a project that isn't in P.A.T and choose **Forget** to delete what P.A.T added up for it; the agents' own logs stay. Folders you never opened in P.A.T aren't counted.
 
 ## Shortcuts
 
