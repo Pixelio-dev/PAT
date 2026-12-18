@@ -24,6 +24,7 @@
 - **Every project in one window.** See which sessions are working, waiting or finished.
 - **Links and artifacts beside the terminal**, in the session they came from.
 - **Know what you use.** Context, plan limits, time, tokens and cost for every session and all your projects together, and the CPU and memory each project takes.
+- **Keep up with your agents.** What's new in Claude Code and Codex, without the long changelogs.
 - **Leave it running.** Your Mac stays awake while agents work, also with the lid closed when it's plugged in, and your sessions come back after a restart.
 - **Your own tools.** It runs the `claude` and `codex` you already have, with your login and settings.
 

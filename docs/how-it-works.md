@@ -89,7 +89,7 @@ P.A.T only shows these numbers and never stops a process. It reads every process
 Tokens and working time come from the same logs, so sessions from before you had P.A.T count too, as far back as the logs go. The agents delete old logs; P.A.T keeps what it added up in `~/Library/Application Support/PAT/history`, one file per project with the titles of sessions, the names of their agents and workflows, times and counts, and never prompts or output. The names you give sessions are in P.A.T's settings.
 
 - **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
-- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 17 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
+- **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 18 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
 - **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
 - **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
 - **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
@@ -97,6 +97,14 @@ Tokens and working time come from the same logs, so sessions from before you had
 Sessions in a git worktree of the project count as the project's, unless you opened the worktree as a project of its own. So do sessions started in a subfolder, such as `codex exec` runs in `art/icons`, unless that subfolder is a project in P.A.T too.
 
 **Home → Overview** adds up every project you ever opened in P.A.T. A project you removed stays there, marked **Not in P.A.T**, and goes on counting sessions you run in it without P.A.T; **Add** opens it again with its history. A deleted folder is marked **Folder gone** and still counts. Right-click a project that isn't in P.A.T and choose **Forget** to delete what P.A.T added up for it; the agents' own logs stay. Folders you never opened in P.A.T aren't counted.
+
+## Agent news
+
+**Home → Agent news** shows what's new in Claude Code and Codex. P.A.T reads their public release notes on GitHub when it opens and every six hours, and sends nothing about you or your projects. New versions show up by themselves; you don't have to update P.A.T for them.
+
+A version can have a hundred changes, so the page shows up to four you can try right away, in the words of Anthropic and OpenAI. New models come first. Fixes, settings and what's only for companies, scripts or other systems are under **All changes**, and a version without new features is left out. The number on the row counts what came since you last looked. P.A.T never alerts you about it.
+
+**Not on this Mac yet** marks a version newer than yours. P.A.T doesn't update the agents; they do that themselves. An agent you haven't installed isn't shown.
 
 ## Shortcuts
 
