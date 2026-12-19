@@ -33,5 +33,9 @@
 </p>
 
 <p align="center">
-  <a href="docs/how-it-works.md">How it works</a>
+  Free, also at work. Closed source. No account.
+</p>
+
+<p align="center">
+  <a href="docs/how-it-works.md">How it works</a> · <a href="FAQ.md">FAQ</a> · <a href="SUPPORT.md">Support</a> · <a href="PRIVACY.md">Privacy</a> · <a href="LICENSE.md">License</a>
 </p>

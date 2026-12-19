@@ -1,0 +1,20 @@
+name: Request a feature
+description: Something P.A.T should do, or do better.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this.** To send it privately, choose **Help → Request a Feature** in P.A.T.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: What gets in your way now?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could P.A.T help?
+      description: If you have an idea.

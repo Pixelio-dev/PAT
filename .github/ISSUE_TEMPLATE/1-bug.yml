@@ -1,0 +1,30 @@
+name: Report a bug
+description: Something in P.A.T doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this.** Leave out project names, paths, keys and private code, also in screenshots.
+        To report it privately, choose **Help → Report a Bug** in P.A.T.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open two projects
+        2. …
+  - type: textarea
+    id: details
+    attributes:
+      label: Details about P.A.T and your Mac
+      description: Choose **Help → Copy Diagnostics** in P.A.T and paste it here. If P.A.T doesn't open, write your versions of P.A.T and macOS.
+    validations:
+      required: true

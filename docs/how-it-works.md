@@ -1,11 +1,5 @@
 # How P.A.T works
 
-## Themes
-
-Choose **View → Pixelio** or open **Settings → Theme**. Pixelio uses navy panels and a midnight terminal. Amber marks the active project, and cobalt marks selected terminal text. Soft Night remains the default. Warm Night, Deep Night and Day are also available.
-
-The robot appears in all five themes. **Settings → Robot alerts** switches between the floating robot card and standard Mac notifications.
-
 ## What the signs mean
 
 | Where | Sign | Meaning |
@@ -66,7 +60,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the version shows that one is out. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop.
+P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the version shows that one is out. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop. With **Settings → Look for updates** off, only **Check for Updates…** in the P.A.T menu looks.
 
 ## Git and disk space
 
@@ -106,10 +100,29 @@ A version can have a hundred changes, so the page shows up to four you can try r
 
 **Not on this Mac yet** marks a version newer than yours. P.A.T doesn't update the agents; they do that themselves. An agent you haven't installed isn't shown.
 
+With **Settings → Agent news** off, P.A.T doesn't ask GitHub for news, and the page leaves Home.
+
+## Reports and privacy
+
+The **?** above Settings opens this guide in P.A.T, with everything below.
+
+**Help → Report a Bug** and **Request a Feature** open a page in P.A.T. What you write goes privately to Pixelio when you click **Send**, and not before. You don't need a GitHub account. The page shows the details it adds about P.A.T and your Mac: versions, memory, numbers of projects and sessions, and a few settings, but no project names, folders or terminal text. You can change them or leave them out. If sending fails, your text stays and you can copy it. **Help → Copy Diagnostics** copies the same details.
+
+By itself, P.A.T contacts only GitHub, for updates and for agent news. **Settings → Privacy** turns off either one, and shows where P.A.T keeps its data. **Help → Privacy and Licenses** has the privacy policy, the license and the notices for the software P.A.T contains, also offline.
+
+## Themes
+
+Choose **View → Pixelio** or open **Settings → Theme**. Pixelio uses navy panels and a midnight terminal. Amber marks the active project, and cobalt marks selected terminal text. Soft Night remains the default. Warm Night, Deep Night and Day are also available.
+
+The robot appears in all five themes. **Settings → Robot alerts** switches between the floating robot card and standard Mac notifications.
+
 ## Shortcuts
+
+**Help → Keyboard Shortcuts** lists them all.
 
 | Keys | Action |
 |---|---|
+| ⌘J | Go to the next session that needs you, and after those to the next one that finished |
 | ⌘T / ⇧⌘T / ⌥⌘T | New Claude / Codex / terminal |
 | ⌘1 to ⌘9 | Switch tabs |
 | ⌘W | Close the tab, or the page you clicked in last |
@@ -126,5 +139,7 @@ Double-click empty space in the tab bar to open a new tab. Click a web link to o
 The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
 
 ## Credits
+
+All licenses are under **Help → Privacy and Licenses**.
 
 Terminal by [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT), updates by [Sparkle](https://sparkle-project.org) (MIT). [Figtree](https://github.com/erikdkennedy/figtree) font (OFL). Agent icons from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). Claude is a trademark of Anthropic and OpenAI of OpenAI; their logos only show which agent a session runs. The Pixelio name, logo letters, icons and robot belong to Pixelio.

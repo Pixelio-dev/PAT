@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and answers
+    url: https://github.com/Pixelio-dev/PAT/blob/main/FAQ.md
+    about: Price, privacy, Codex alerts, costs and more.
+  - name: Report a security problem
+    url: https://github.com/Pixelio-dev/PAT/blob/main/SECURITY.md
+    about: Please write to us privately instead of opening an issue.
