@@ -41,7 +41,7 @@ When the context turns coral is up to you, in Settings. Standard is 60% of the p
 
 ## Sessions that come back
 
-Each one starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back. If a project's folder is gone, its sessions say so and don't start.
+P.A.T always opens on the Start page. **Continue** there takes you back to the project and session you used last. Each session starts when you first open it, Claude and Codex with their conversation. A terminal starts as a new shell, and work that was running has stopped. Web pages you had open don't come back. If a project's folder is gone, its sessions say so and don't start.
 
 A session you sent to Claude Code's background keeps running when P.A.T quits. P.A.T then opens it with `claude attach`, as `claude --resume` refuses it. It goes on when you close its tab. Its status comes from Claude Code's own file, so **Deny** and **Allow once** aren't there and you answer in the terminal.
 
@@ -62,7 +62,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the version shows that one is out. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop. With **Settings → Look for updates** off, only **Check for Updates…** in the P.A.T menu looks.
+P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the name shows that one is out, and **Help → What's New in P.A.T** what it brings. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop. With **Settings → Look for updates** off, only **Check for Updates…** in the P.A.T menu looks.
 
 ## Git and disk space
 
