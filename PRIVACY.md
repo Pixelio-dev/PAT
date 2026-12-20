@@ -33,7 +33,7 @@ Everything is in your user account on this Mac:
 |---|---|
 | Usage history: for each session its title, model, times, token counts, numbers of tools used, the names of its agents and workflows, and where its log is. No prompts, replies or command output | `~/Library/Application Support/PAT/history` |
 | Public release notes of Claude Code and Codex | `~/Library/Application Support/PAT/agent-news.json` |
-| The local address and the small files that connect Claude Code with P.A.T. If you have your own status line command, a copy of it | `~/Library/Application Support/PAT/hooks` |
+| The local address and the small files that connect Claude Code and Codex with P.A.T. If you have your own status line command, a copy of it | `~/Library/Application Support/PAT/hooks` |
 | Settings, the folders of your projects, also of those you removed until you choose **Forget**, the sessions that were open with their titles, the names you gave sessions, the last plan limits | `~/Library/Preferences/app.pat.mac.plist` |
 | Cookies and data of web pages you open in P.A.T, as in any browser | `~/Library/WebKit/app.pat.mac`, `~/Library/HTTPStorages/app.pat.mac*`, `~/Library/Caches/app.pat.mac` |
 

@@ -8,6 +8,7 @@
 | | Green | An agent is working, its subagents and workflows included, also a subagent that waits for a command it started |
 | | Blue | Finished, and you haven't looked yet |
 | Session | Green dash | A background task is running |
+| | Green dash, "Scheduled" | Claude goes on by itself later |
 | | Grey dash | The session has ended |
 | Context | Coral | A good time to compact |
 | | Red | The agent will soon compact by itself |
@@ -21,23 +22,56 @@
 
 In Day, small amber marks are darker to stand out against the light sidebar. The coffee cup opens Keep Awake. The branch icon opens Git. In the compact sidebar, a bell takes you to the next session waiting for you.
 
-Two rising notes mean an agent needs you, three falling notes that one has finished. Codex doesn't report that it waits for you, so it shows only working or finished.
+Two rising notes mean an agent needs you, three falling notes that one has finished. Codex reports that it waits for you since October 2026; an older one shows only working or finished.
 
 ## Live status
 
-P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited. Codex's status comes from the spinner in its terminal title.
+P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks](https://code.claude.com/docs/en/hooks) report to the app on a random local port. Your own settings are never edited. Codex tells its terminal whether it works, waits for you or is done ([OSC 7501](https://www.superlogical.com/rex/docs/build/program-status)), but not what it asks: **Answer Codex in P.A.T**, below, is for that. With an older Codex, P.A.T follows the spinner in the terminal title.
 
 When Claude asks to run a command, read a file or open a web page, the sidebar card and the floating alert have **Deny** and **Allow once**. Claude asks in the terminal at the same time, and the first answer counts. P.A.T never answers by itself. It only offers the buttons when you can read all of the request there: for a long command, an edit, or a tool from a connector, you answer in the terminal. So you do for subagents, whose questions Claude Code shows only once P.A.T has passed them on, and to allow something for good.
 
-If others can see your screen, turn off **Settings → Show commands**. Alerts and the robot menu then only say that Claude asks for permission, without the command, file or web address, and you answer in P.A.T. The names of projects and sessions still show.
+When Claude asks a question with answers to pick from, they're on the card too, and **Answer something else** takes you to the terminal. Several questions at once, questions with more than one answer, and long ones you answer in the terminal.
 
-Not everything sends an event: stopping a compaction with Esc doesn't, and with `disableAllHooks` in your settings nothing does. So P.A.T also reads the small file that Claude Code keeps for each running session (`~/.claude/sessions`), the same as `claude agents --json` prints. It says only whether Claude works, waits for you or is idle, so without hooks you don't see what it asks or which agents run. If there's neither an event nor a file, the session says **Status unknown** with a hollow square. You get no alerts from it then, and P.A.T keeps your Mac awake to be safe.
+### Answer Codex in P.A.T
+
+With **Settings → Answer Codex in P.A.T**, the card has **Deny** and **Allow once** for Codex too. It's off until you turn it on, and counts for sessions that start after that.
+
+P.A.T then gives each new Codex session five [hooks](https://learn.chatgpt.com/docs/hooks), only for that launch and beside your own. Codex asks you once whether to trust them. Choose **Trust all and continue**, and Codex notes that in its `config.toml`; P.A.T never writes there. Without your trust, Codex works as before. If an update of P.A.T changes the hooks, Codex asks again.
+
+Unlike Claude, Codex shows its own question only after P.A.T's. So P.A.T asks only while you are somewhere else. When you open the session, the question goes back to the terminal, with all of Codex's choices. For everything that the card couldn't show in full, Codex asks in the terminal right away: access to a server, edits, long commands, tools from a connector, or a command in another folder.
+
+The hooks also tell about Codex's subagents and about compacting. A session whose subagents work on after the reply counts as working until the last one is done.
+
+### When others can see your screen
+
+Turn off **Settings → Show commands**. Alerts and the robot menu then only say that an agent asks for permission or has a question, without the command, file, web address or answers, and you answer in P.A.T. The names of projects and sessions still show.
+
+### What P.A.T reads
+
+Not everything sends an event: stopping a compaction with Esc doesn't, and with `disableAllHooks` in your settings nothing does. So P.A.T also reads the small file that Claude Code keeps for each running session (`~/.claude/sessions`), the same as `claude agents --json` prints, and listens to what Claude tells the terminal. Both say only whether Claude works, waits for you or is idle, so without hooks you don't see what it asks or which agents run. If there's none of that, the session says **Status unknown** with a hollow square. You get no alerts from it then, and P.A.T keeps your Mac awake to be safe.
 
 Plan limits come from the agents too; P.A.T never reads your login or asks a server. Codex writes them in its logs. Claude Code tells them only to its [status line](https://code.claude.com/docs/en/statusline), after the first reply and only with a subscription, so P.A.T sets one that passes them on. If you have your own status line, it runs as before; a change to it shows in new tabs.
 
 Context use comes from the session log each agent keeps on your Mac. P.A.T only reads it, and to know where each agent compacts, also its settings files and environment variables. A size set with `--autocompact` isn't seen.
 
 When the context turns coral is up to you, in Settings. Standard is 60% of the point where the agent compacts, or 400K tokens on Claude if that comes first. Earlier is 40% or 250K, Later 80% or 600K. Red always starts at 90%.
+
+With `/loop`, or when Claude sets itself a time to go on, the session says **Scheduled** and when. That works only while the session is open and your Mac is awake, and a schedule alone doesn't keep it awake. After a restart of P.A.T, open the session so that Claude takes up its schedule again; P.A.T shows it after the next turn.
+
+If the branch has an open pull request, the session shows its number and whether it's approved. Claude Code looks that up with the login of GitHub's `gh` command; P.A.T doesn't ask GitHub.
+
+## Other ways to start Claude and Codex
+
+The arrow beside the Claude or Codex button, and the **File** menu, have more:
+
+- **Claude in a worktree**: Claude makes a checkout of its own in `.claude/worktrees`, so its edits don't mix with yours or another session's. It starts from the main branch on the remote, without what you haven't pushed, unless `worktree.baseRef` in Claude's settings is `head`. P.A.T never deletes a worktree. Type `/exit`, and Claude removes it or asks what to do with your changes.
+- **Codex in a worktree**: Codex keeps its checkouts in `~/.codex/worktrees`. They start from your last commit, without what isn't committed, and have no branch. When you use **Ask Codex to commit** there, P.A.T's request asks for a branch too. The worktree stays on your Mac when you close the session, and a session you open again goes on in it. Before your first message Codex doesn't say which worktree it made, so a session that P.A.T restarts by then gets a new one.
+- **Claude with Remote Control**: you can go on with the session on your phone or at [claude.ai/code](https://claude.ai/code). It needs a Claude subscription. For a session that's open, right-click it and choose **Turn On Remote Control…**, then press Return. The sidebar shows that it's on, and P.A.T keeps your Mac awake meanwhile. After a restart of P.A.T it's off until you turn it on again.
+- **A copy** of the conversation, also with a right-click: try something else from there, while the first one stays as it is. Both work on the same files.
+
+## Claude's background
+
+Claude Code can run sessions without a terminal, for example after `/background`. P.A.T lists those of a project under **Background**, below its sessions. Click one to open it; close its tab, and it goes on. Right-click and choose **Stop…** to end it. Sessions that sleep while they wait for you are listed too. Nothing in this list sends alerts.
 
 ## Sessions that come back
 
@@ -51,7 +85,7 @@ P.A.T remembers the names you give sessions, and changes nothing in Claude or Co
 
 Select a project and click **Keep Awake** under Overview, or choose **View → Keep Awake**. It's on for every project, in Auto. Turn it off for each folder where you don't want it. P.A.T remembers your choices on this Mac until you remove the project.
 
-- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply. A running command counts too, in a terminal or in a shell that Claude left running. Turn off **Running commands count too** where a server runs all day. Waiting for your input alone, an empty prompt and passive monitors don't count, nor does a command you sent to the background with `&`. Codex follows its title spinner, so it may count startup and can't always distinguish a wait.
+- **Auto** keeps your Mac awake during Claude and Codex turns. Claude subagents and workflows count, even after the main reply, and so do Codex's with **Answer Codex in P.A.T**. Remote Control counts as long as it's on. A running command counts too, in a terminal or in a shell that Claude left running. Turn off **Running commands count too** where a server runs all day. Waiting for your input alone, an empty prompt and passive monitors don't count, nor does a command you sent to the background with `&`. An older Codex that doesn't report its status may also count startup and waiting.
 - **After agents finish**, Auto gives you five minutes for another prompt. Pick Off, 1, 2, 5, 10 or 15 minutes. **End wait** skips the rest. A new turn cancels the countdown.
 - **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
 - **Keep display on** applies only while that project keeps your Mac awake.
@@ -70,6 +104,8 @@ P.A.T runs `git` to look, never to change your files, branches or commits. It kn
 
 With Claude or Codex as your default terminal, the Git page can put "commit this" in that agent's prompt. You decide when to send it.
 
+**Review with Codex** puts `/review` in the prompt of a Codex session on that branch, or starts one in the project. Press Return, and Codex asks what to review: what isn't committed, one commit, or everything since another branch.
+
 P.A.T only shows which folders take the space, and deletes nothing.
 
 ## Activity
@@ -86,7 +122,7 @@ Tokens and working time come from the same logs, so sessions from before you had
 
 - **Tokens** are what was sent to an agent outside the cache or written by it, with its subagents. A fork's log starts with a copy of earlier replies; those count once. Every request also sends the conversation so far again from a cache. That is often twenty times as much and says little about the work, so it's shown apart. When the cache expires, the conversation is sent in full, and that counts again.
 - **API cost** is what the tokens would cost at the prices of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) as of 18 December 2026, worked out on your Mac. It includes what came from the cache. Models without a public price are named and left out. A `~` marks an estimate, for sessions whose log was deleted before P.A.T could read it in full.
-- **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. Codex doesn't report waiting, so there it's included.
+- **Worked** is the time from your message to the end of the turn, without the time Claude Code waited for your answer. If subagents or a workflow work on after the turn, that counts too while the session is open in P.A.T. For Codex, waiting is included, as its logs don't tell it apart.
 - **Waiting** and **idle** count only while a Claude Code session is open in P.A.T.
 - **Scripted runs** (`claude -p`, `codex exec`) count in the totals but aren't listed.
 
@@ -126,6 +162,8 @@ The robot appears in all five themes. **Settings → Robot alerts** switches bet
 |---|---|
 | ⌘J | Go to the next session that needs you, and after those to the next one that finished |
 | ⌘T / ⇧⌘T / ⌥⌘T | New Claude / Codex / terminal |
+| ⌘F | Find text in the terminal. Return goes to the next match, ⇧Return to the one before |
+| ⌘G | Next match, also without the bar |
 | ⌘1 to ⌘9 | Switch tabs |
 | ⌘W | Close the tab, or the page you clicked in last |
 | ⌘O | Open a folder |
@@ -137,6 +175,8 @@ The robot appears in all five themes. **Settings → Robot alerts** switches bet
 | ⌥⌘B | Show or hide the session's time and tokens |
 
 Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. The bar above the page shows its address: click it to type another one. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click, also when the path goes over more than one line.
+
+⌘F searches what the terminal has kept, also above what you see. Codex, and Claude Code in its fullscreen mode, fill the whole screen and scroll by themselves, so there it finds only what is on the screen now; the bar then says **Find on this screen**.
 
 The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
 

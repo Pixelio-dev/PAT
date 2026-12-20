@@ -28,7 +28,7 @@ No. P.A.T doesn't ask any model for anything.
 
 ## Does it change my Claude Code or Codex settings?
 
-No. It starts Claude Code with an extra settings file for that session and leaves yours alone. Your own status line keeps working.
+No. It starts Claude Code with an extra settings file for that session and leaves yours alone. Your own status line keeps working. If you turn on **Settings → Answer Codex in P.A.T**, Codex asks whether you trust P.A.T's hooks and writes your yes in its own settings.
 
 ## Can it approve something without me?
 
@@ -36,7 +36,7 @@ No. **Allow once** and **Deny** are your clicks. If P.A.T can't show you the who
 
 ## Why am I not alerted when Codex has a question?
 
-Codex doesn't tell P.A.T that it waits. You see it working or finished, and hear when it has finished. Claude Code reports both.
+Update Codex: since October 2026 it tells P.A.T when it waits for you. To allow or deny its commands on the robot's card, turn on **Settings → Answer Codex in P.A.T**.
 
 ## Why does a session show no status?
 
