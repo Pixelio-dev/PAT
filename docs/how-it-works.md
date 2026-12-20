@@ -7,6 +7,7 @@
 | Project's corner, robot in the menu bar | Amber | An agent needs you |
 | | Green | An agent is working, its subagents and workflows included, also a subagent that waits for a command it started |
 | | Blue | Finished, and you haven't looked yet |
+| Project's corner, session | Red | An error stopped the agent |
 | Session | Green dash | A background task is running |
 | | Green dash, "Scheduled" | Claude goes on by itself later |
 | | Grey dash | The session has ended |
@@ -22,7 +23,7 @@
 
 In Day, small amber marks are darker to stand out against the light sidebar. The coffee cup opens Keep Awake. The branch icon opens Git. In the compact sidebar, a bell takes you to the next session waiting for you.
 
-Two rising notes mean an agent needs you, three falling notes that one has finished. Codex reports that it waits for you since October 2026; an older one shows only working or finished.
+Two rising notes mean an agent needs you or an error stopped it, three falling notes that one has finished. A session that stopped stays red, and counts in the Dock and for ⌘J until you open it. Codex reports that it waits for you since October 2026; an older one shows only working or finished.
 
 ## Live status
 
@@ -31,6 +32,12 @@ P.A.T starts Claude Code with an extra settings file (`--settings`) whose [hooks
 When Claude asks to run a command, read a file or open a web page, the sidebar card and the floating alert have **Deny** and **Allow once**. Claude asks in the terminal at the same time, and the first answer counts. P.A.T never answers by itself. It only offers the buttons when you can read all of the request there: for a long command, an edit, or a tool from a connector, you answer in the terminal. So you do for subagents, whose questions Claude Code shows only once P.A.T has passed them on, and to allow something for good.
 
 When Claude asks a question with answers to pick from, they're on the card too, and **Answer something else** takes you to the terminal. Several questions at once, questions with more than one answer, and long ones you answer in the terminal.
+
+When Claude's sandbox blocks a website, Claude asks about it after its reply, and P.A.T tells you. Nothing waits for that answer, so the amber goes once you open the session. With the sandbox on, P.A.T's hooks run as commands, as Claude would hold them back otherwise; P.A.T doesn't change what the sandbox allows. If you turn the sandbox on in a session that's open, start that session again.
+
+### When you reach a usage limit
+
+Claude waits in the open session and goes on by itself after the reset. P.A.T then says **Usage limit, goes on at** that time, and keeps your Mac awake with Keep Awake on Auto, as Claude would wait for Return after a longer sleep. Press Esc in the session to stop waiting. Claude doesn't wait if the reset is more than a day away, with Remote Control on, or if you turned off **Continue automatically at usage limit** in its `/config`; the session then says when the limit resets.
 
 ### Answer Codex in P.A.T
 
@@ -177,6 +184,8 @@ The robot appears in all five themes. **Settings → Robot alerts** switches bet
 Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. The bar above the page shows its address: click it to type another one. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click, also when the path goes over more than one line.
 
 ⌘F searches what the terminal has kept, also above what you see. Codex, and Claude Code in its fullscreen mode, fill the whole screen and scroll by themselves, so there it finds only what is on the screen now; the bar then says **Find on this screen**.
+
+The scroll bar beside the terminal shows where you are in what it has kept. Drag it, or click where you want to go. Programs that fill the whole screen don't tell how long their text is, so there is no bar in Codex or in Claude Code's fullscreen mode.
 
 The left Option key sends shortcuts to the agent. The right one types the symbols your keyboard has on it, such as `@`, `|` or `[`.
 
