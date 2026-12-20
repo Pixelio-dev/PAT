@@ -78,7 +78,9 @@ The arrow beside the Claude or Codex button, and the **File** menu, have more:
 
 ## Claude's background
 
-Claude Code can run sessions without a terminal, for example after `/background`. P.A.T lists those of a project under **Background**, below its sessions. Click one to open it; close its tab, and it goes on. Right-click and choose **Stop…** to end it. Sessions that sleep while they wait for you are listed too. Nothing in this list sends alerts.
+Claude Code can run sessions without a terminal, for example after `/background`. P.A.T lists those of a project under **Background**, below its sessions. Click one to open it; close its tab, and it goes on. Point at it and click the **×** to end it, as on a tab. If it still works, P.A.T asks first. Its conversation stays in the project's overview. Nothing in this list sends alerts.
+
+Claude puts a session to sleep when it has waited for you for about an hour. It stays in the list as **Asleep**, with the day it was last active, and wakes up when you open it. One that you closed is back in the list if it runs again.
 
 ## Sessions that come back
 
@@ -103,7 +105,7 @@ The banner and the robot menu show which projects are keeping the Mac awake, inc
 
 ## Updates
 
-P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. A red **Update** button beside the name shows that one is out, and **Help → What's New in P.A.T** what it brings. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop. With **Settings → Look for updates** off, only **Check for Updates…** in the P.A.T menu looks.
+P.A.T looks for a new version when it opens and every six hours, but downloads nothing by itself. If it can't reach GitHub, it tries again after five minutes. A red **Update** button beside the name shows that one is out, and **Help → What's New in P.A.T** what it brings. The robot tells you too, once no agent works or needs you, and once more three days later. **Update** looks again, so you always get the newest version, downloads it and restarts P.A.T: your sessions come back, but running commands stop. With **Settings → Look for updates** off, only **Check for Updates…** in the P.A.T menu looks.
 
 ## Git and disk space
 

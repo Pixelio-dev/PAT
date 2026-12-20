@@ -49,7 +49,7 @@ P.A.T never answers a permission request by itself.
 
 | When | To | What |
 |---|---|---|
-| When it opens and every six hours, unless you turn it off | GitHub (`github.com`) | A request for the newest version of P.A.T. If you click **Update**, the download |
+| When it opens and every six hours, or five minutes after a check that failed, unless you turn it off | GitHub (`github.com`) | A request for the newest version of P.A.T. If you click **Update**, the download |
 | When it opens and every six hours, unless you turn it off | GitHub (`api.github.com`) | A request for the public release notes of Claude Code and Codex |
 | When you click **Install** for an agent | Anthropic (`claude.ai`) or OpenAI (`chatgpt.com`) | Their official installer is downloaded and run |
 | When you click **Check now** on the Git page | The Git servers of that project | `git fetch` |
