@@ -183,7 +183,9 @@ The robot appears in all five themes. **Settings → Robot alerts** switches bet
 | ⌘B | Show the sessions as icons, or with their names |
 | ⌥⌘B | Show or hide the session's time and tokens |
 
-Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. The bar above the page shows its address: click it to type another one. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click, also when the path goes over more than one line.
+Double-click empty space in the tab bar to open a new tab. Click a web link to open it beside the terminal, or ⌘-click it for your browser. The bar above the page shows its address: click it to type another one. If a page wants to open another app, P.A.T asks you first. Files open with ⌘-click, also when the path goes over more than one line, or when Codex shows only a file's name.
+
+Text files open beside the terminal too: Markdown with its formatting, code and other text with line numbers, at the line the link names. Reload reads the file again, and the button with the arrow opens it in its own app. P.A.T only shows these files; you can't edit them there, nothing in them runs, and pictures from the web stay links. Web pages, tables such as CSV, and files over 2 MB open in their own app. With **Settings → Open links → In the browser**, all files do.
 
 ⌘F searches what the terminal has kept, also above what you see. Codex, and Claude Code in its fullscreen mode, fill the whole screen and scroll by themselves, so there it finds only what is on the screen now; the bar then says **Find on this screen**.
 
