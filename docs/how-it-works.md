@@ -18,7 +18,8 @@
 | | Blue ↑, lavender ↓ | Commits to push, commits to pull |
 | | Coral ! | Conflicts |
 | Menu bar | Cup | A project keeps your Mac awake |
-| | Coral cup | Also with the lid closed, although it runs on battery |
+| | Infinity sign | The same, with a project on **Always**. That project's tile in the sidebar has it too |
+| | Coral cup or sign | Also with the lid closed, although it runs on battery |
 | Dock icon | Red badge | Number of sessions waiting for input or with unread results. macOS asks once whether P.A.T may show it |
 
 In Day, small amber marks are darker to stand out against the light sidebar. The coffee cup opens Keep Awake. The branch icon opens Git. In the compact sidebar, a bell takes you to the next session waiting for you.
@@ -99,7 +100,7 @@ Select a project and click **Keep Awake** under Overview, or choose **View → K
 - **Always** stays on until you change modes or quit P.A.T. **Timer** runs for 30 minutes to 8 hours, even without an agent. Stopping the timer or letting it expire returns to Auto. After relaunch, enabled projects start in Auto.
 - **Keep display on** applies only while that project keeps your Mac awake.
 - **Stay awake with the lid closed** is on too, but only while your Mac is plugged in. Close the lid while an agent works, and your Mac sleeps once the last project is done, or when you unplug it. A command alone doesn't count then; for a long build, choose Always or Timer. It needs no admin password.
-- **Also on battery** is off, so closing the lid on battery puts your Mac to sleep. Turn it on for a project whose agents should go on. Your Mac then uses its battery and can get warm in a bag. While that can happen, the cup in the menu bar is coral, and **Let It Sleep with the Lid Closed** in the robot menu turns it off. When you open the lid again, the robot tells you how long your Mac stayed awake and how much battery it used, unless it was less than a minute. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
+- **Also on battery** is off, so closing the lid on battery puts your Mac to sleep. Turn it on for a project whose agents should go on. Your Mac then uses its battery and can get warm in a bag. While that can happen, the cup or infinity sign in the menu bar is coral, and **Let It Sleep with the Lid Closed** in the robot menu turns it off. When you open the lid again, the robot tells you how long your Mac stayed awake and how much battery it used, unless it was less than a minute. macOS still sleeps when the battery is nearly empty or the Mac gets too hot. If P.A.T quits or crashes, closing the lid works as usual again.
 
 The banner and the robot menu show which projects are keeping the Mac awake, including projects in the background. Disabling one leaves the others alone. When the last request ends or you quit, P.A.T releases its sleep assertion. Other apps can still keep your Mac awake.
 
@@ -159,9 +160,11 @@ By itself, P.A.T contacts only GitHub, for updates and for agent news. **Setting
 
 ## Themes
 
-Choose **View → Pixelio** or open **Settings → Theme**. Pixelio uses navy panels and a midnight terminal. Amber marks the active project, and cobalt marks selected terminal text. Soft Night remains the default. Warm Night, Deep Night and Day are also available.
+Choose one in **Settings → Theme** or in the **View** menu. Pixelio Night is the default. Warm Night, Deep Night and Day are also available.
 
-The robot appears in all five themes. **Settings → Robot alerts** switches between the floating robot card and standard Mac notifications.
+From 15 December to 10 January, Pixelio Night has winter decorations: a snowy scene in the right sidebar, and snow and a Santa hat on the window. The scene leaves when a session's details need its space. The snow and the hat leave when there's no room around the window. Turn it all off with **Settings → Winter decorations**.
+
+The robot appears in all four themes. **Settings → Robot alerts** switches between the floating robot card and standard Mac notifications.
 
 ## Shortcuts
 
