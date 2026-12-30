@@ -112,6 +112,8 @@ P.A.T looks for a new version when it opens and every six hours, but downloads n
 
 P.A.T runs `git` to look, never to change your files, branches or commits. It knows about the remote what git learned last; only **Check now** runs `git fetch`. Folders inside a repository that aren't its top folder show no Git row. Without Apple's command line tools you see only the branch.
 
+The Git row counts files and commits on the branch in the project's folder, and on a line below it, those in all worktrees together. The Git page starts with the project's branch too. **Worktrees** below it has every other folder of the repository, those with open work or a session first, also when everything there is committed. Only a worktree you opened as a project of its own is missing: it has its own Git page. Click **Not committed** to see the files.
+
 With Claude or Codex as your default terminal, the Git page can put "commit this" in that agent's prompt. You decide when to send it.
 
 **Review with Codex** puts `/review` in the prompt of a Codex session on that branch, or starts one in the project. Press Return, and Codex asks what to review: what isn't committed, one commit, or everything since another branch.
