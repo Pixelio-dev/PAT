@@ -112,7 +112,7 @@ P.A.T looks for a new version when it opens and every six hours, but downloads n
 
 P.A.T runs `git` to look, never to change your files, branches or commits. It knows about the remote what git learned last; only **Check now** runs `git fetch`. Folders inside a repository that aren't its top folder show no Git row. Without Apple's command line tools you see only the branch.
 
-The Git row counts files and commits on the branch in the project's folder, and on a line below it, those in all worktrees together. The Git page starts with the project's branch too. **Worktrees** below it has every other folder of the repository, those with open work or a session first, also when everything there is committed. Only a worktree you opened as a project of its own is missing: it has its own Git page. Click **Not committed** to see the files.
+The Git row counts files and commits on the branch in the project's folder, and on a line below it, those in all worktrees together. The Git page starts with the project's branch too. **Worktrees** below it has every other folder of the repository, those with open work or a session first, also when everything there is committed. Only a worktree you opened as a project of its own is missing: it has its own Git page. Click **Not committed** to see the files. **Other branches** at the bottom has the branches on your Mac that no folder has checked out, those with commits you haven't pushed first. Branches that are only on the remote aren't listed, and the Git row doesn't count any of these.
 
 With Claude or Codex as your default terminal, the Git page can put "commit this" in that agent's prompt. You decide when to send it.
 
